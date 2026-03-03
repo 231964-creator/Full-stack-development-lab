@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Image Gallery</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<h2>Animated Gallery</h2>
+<img id="gallery" src="https://via.placeholder.com/300?text=Image1">
+<p id="caption">Image 1</p>
+<button id="prev">Previous</button>
+<button id="next">Next</button>
+
+<script>
+let images = [
+"https://images.pexels.com/photos/236047/pexels-photo-236047.jpeg?cs=srgb&dl=clouds-cloudy-countryside-236047.jpg&fm=jpg",
+"https://tse3.mm.bing.net/th/id/OIP.WiqcvPfSNi256Kd-MNcb1AHaEK?rs=1&pid=ImgDetMain&o=7&rm=3",
+"https://tse2.mm.bing.net/th/id/OIP.5MHw8ifCay4zxUXiOj5mMQHaE7?rs=1&pid=ImgDetMain&o=7&rm=3"
+];
+
+let captions = ["Image 1", "Image 2", "Image 3"];
+let index = 0;
+
+$("#next").click(function(){
+    index = (index + 1) % images.length;
+    $("#gallery").fadeOut(300).attr("src", images[index]).fadeIn(300);
+    $("#caption").text(captions[index]);
+});
+
+$("#prev").click(function(){
+    index = (index - 1 + images.length) % images.length;
+    $("#gallery").fadeOut(300).attr("src", images[index]).fadeIn(300);
+    $("#caption").text(captions[index]);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Style Editor</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<p id="text">Edit My Style!</p>
+
+<button id="styleBtn">Apply Styles</button>
+
+<script>
+$("#styleBtn").click(function(){
+    $("#text")
+        .css("color","white")
+        .css("background","blue")
+        .css("font-size","20px")
+        .toggleClass("bold");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>API Fetcher</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<button id="load">Load Posts</button>
+<ul id="posts"></ul>
+
+<script>
+let start = 1;
+
+$("#load").click(function(){
+    $.get("https://jsonplaceholder.typicode.com/posts?_start="+start+"&_limit=5",
+    function(data){
+        data.forEach(function(post){
+            $("#posts").append("<li>"+post.title+"</li>");
+        });
+        start += 5;
+    });
+});
+</script>
+
+</body>
+</html>

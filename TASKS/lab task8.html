@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Quiz Game</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button id="next">Next</button>
+    <p id="score"></p>
+
+    <script>
+        let quiz = [
+            { q: "Capital of Pakistan?", a: ["Lahore", "Islamabad", "Karachi"], c: 1 },
+            { q: "2+2=?", a: ["3", "4", "5"], c: 1 }
+        ];
+
+        let index = 0, score = 0;
+
+        function loadQuestion() {
+            $("#question").text(quiz[index].q);
+            $("#options").empty();
+            quiz[index].a.forEach(function (opt, i) {
+                $("#options").append("<button class='opt' data-id='" + i + "'>" + opt + "</button><br>");
+            });
+        }
+
+        $(document).on("click", ".opt", function () {
+            if ($(this).data("id") == quiz[index].c) {
+                score++;
+            }
+        });
+
+        $("#next").click(function () {
+            index++;
+            if (index < quiz.length) {
+                loadQuestion();
+            } else {
+                $("#question").fadeOut().text("Quiz Finished!").fadeIn();
+                $("#options").hide();
+                $("#score").text("Your Score: " + score);
+            }
+        });
+
+        loadQuestion();
+    </script>
+
+</body>
+
+</html>
